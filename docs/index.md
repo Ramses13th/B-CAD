@@ -14,6 +14,7 @@ B-CAD is an open project to build a parametric mechanical CAD environment inside
 | Explore the engineering direction | [Architecture](architecture.md) |
 | Understand priorities and release gates | [Roadmap](../ROADMAP.md) |
 | Run the documentation locally | [Development](development.md) |
+| Review proposed keyboard sketch interactions | [Keyboard-first sketch checklist](keyboard-first-sketch.md) |
 | Understand a CAD term | [Glossary](glossary.md) |
 | Resolve a common question | [FAQ](faq.md) |
 | Review sources and unresolved assumptions | [Research](research.md) |
