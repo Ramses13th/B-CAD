@@ -55,13 +55,14 @@ python tools/check_docs.py --site work/site
 
 The first command validates the repository's documentation constraints. The second builds the static contributor website into `work/site`. These commands validate the hub; they do not establish CAD correctness, Blender compatibility, or working installation support.
 
-For visual review, serve the generated files:
+For visual review, build and serve the site under its GitHub Pages project path. The generated 404 page uses absolute `/B-CAD/` links because the missing URL may be nested, so serving the output directly at the server root leaves those links and assets broken.
 
 ```sh
-python -m http.server 8000 --directory work/site
+python tools/build_site.py --output work/preview/B-CAD
+python -m http.server 8000 --bind 127.0.0.1 --directory work/preview
 ```
 
-Open `http://localhost:8000` in a browser. Stop the server with `Ctrl+C`. Review your change at a narrow mobile width and a desktop width, follow relevant links, use the search, and check keyboard navigation for interactive changes. Keep generated output in `work/`; change the source files rather than editing the generated site.
+Open `http://127.0.0.1:8000/B-CAD/` in a browser. Open `http://127.0.0.1:8000/B-CAD/404.html` to inspect the generated error page; Python's development server does not automatically use it for unknown URLs. Stop the server with `Ctrl+C`. Review your change at a narrow mobile width and a desktop width, follow relevant links, use the search, and check keyboard navigation for interactive changes. Keep generated output in `work/`; change the source files rather than editing the generated site.
 
 ## Where to contribute
 
